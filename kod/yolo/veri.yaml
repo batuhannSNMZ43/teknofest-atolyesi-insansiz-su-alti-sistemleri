@@ -1,0 +1,6 @@
+# Kendi verin için yalnızca "names" bölümünü değiştir. Numaralar etiket dosyalarındaki ilk sayıdır.
+path: veri
+train: egitim/images
+val: dogrulama/images
+names:
+  0: obje

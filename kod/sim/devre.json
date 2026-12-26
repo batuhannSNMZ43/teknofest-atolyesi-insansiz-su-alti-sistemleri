@@ -1,0 +1,393 @@
+{
+ "not": "Araç elektroniği bağlantı şeması (simülasyon). Pin adları kaynak alanındaki belgelerden.",
+ "kartlar": [
+  {
+   "id": "bat",
+   "ad": "Batarya",
+   "alt": "4S LiPo · 14,8 V",
+   "x": 40,
+   "y": 60,
+   "w": 210,
+   "h": 150,
+   "renk": "kirmizi",
+   "pinler": [
+    {
+     "ad": "+",
+     "islev": "14,8 V"
+    },
+    {
+     "ad": "−",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "kural: en fazla 50 V DC"
+  },
+  {
+   "id": "sig",
+   "ad": "Sigorta + acil durdurma",
+   "alt": "30 A · manyetik anahtar",
+   "x": 330,
+   "y": 60,
+   "w": 250,
+   "h": 150,
+   "renk": "kirmizi",
+   "pinler": [
+    {
+     "ad": "GİRİŞ",
+     "islev": "batarya +"
+    },
+    {
+     "ad": "ÇIKIŞ",
+     "islev": "dağıtım +"
+    }
+   ],
+   "kaynak": "kural: acil durdurma zorunlu"
+  },
+  {
+   "id": "buck",
+   "ad": "Dönüştürücü",
+   "alt": "14,8 V → 5 V · 3 A",
+   "x": 660,
+   "y": 60,
+   "w": 230,
+   "h": 150,
+   "renk": "sari",
+   "pinler": [
+    {
+     "ad": "VIN",
+     "islev": "14,8 V"
+    },
+    {
+     "ad": "5V",
+     "islev": "çıkış"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "genel buck dönüştürücü"
+  },
+  {
+   "id": "jet",
+   "ad": "Jetson Orin Nano",
+   "alt": "görüntü + görev · 40 pin başlık",
+   "x": 40,
+   "y": 330,
+   "w": 380,
+   "h": 260,
+   "renk": "mor",
+   "pinler": [
+    {
+     "ad": "DC 9–20V",
+     "islev": "besleme"
+    },
+    {
+     "ad": "pin 8 · UART1_TXD",
+     "islev": "STM32'ye"
+    },
+    {
+     "ad": "pin 10 · UART1_RXD",
+     "islev": "STM32'den"
+    },
+    {
+     "ad": "pin 6 · GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "ETH",
+     "islev": "kıyı kablosu"
+    },
+    {
+     "ad": "CSI",
+     "islev": "kamera"
+    }
+   ],
+   "kaynak": "Jetson Orin Nano Developer Kit taşıyıcı kart belgesi, 40 pin başlık tablosu"
+  },
+  {
+   "id": "stm",
+   "ad": "STM32F407 Discovery",
+   "alt": "denge + motorlar",
+   "x": 560,
+   "y": 330,
+   "w": 400,
+   "h": 330,
+   "renk": "mavi",
+   "pinler": [
+    {
+     "ad": "5V",
+     "islev": "besleme"
+    },
+    {
+     "ad": "PA2 · USART2_TX",
+     "islev": "Jetson'a"
+    },
+    {
+     "ad": "PA3 · USART2_RX",
+     "islev": "Jetson'dan"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "PB6 · I2C1_SCL",
+     "islev": "IMU saat"
+    },
+    {
+     "ad": "PB7 · I2C1_SDA",
+     "islev": "IMU veri"
+    },
+    {
+     "ad": "PE9 · TIM1_CH1",
+     "islev": "ESC 1"
+    },
+    {
+     "ad": "PE11 · TIM1_CH2",
+     "islev": "ESC 2"
+    },
+    {
+     "ad": "PE13 · TIM1_CH3",
+     "islev": "ESC 3"
+    },
+    {
+     "ad": "PE14 · TIM1_CH4",
+     "islev": "ESC 4"
+    },
+    {
+     "ad": "3V",
+     "islev": "sensör beslemesi"
+    }
+   ],
+   "kaynak": "STM32F407 veri sayfası, alternatif işlev tablosu; UM1472 (Discovery kılavuzu)"
+  },
+  {
+   "id": "imu",
+   "ad": "IMU + pusula",
+   "alt": "I2C · 3,3 V",
+   "x": 1080,
+   "y": 330,
+   "w": 220,
+   "h": 150,
+   "renk": "yesil",
+   "pinler": [
+    {
+     "ad": "VCC",
+     "islev": "3,3 V"
+    },
+    {
+     "ad": "SCL",
+     "islev": "saat"
+    },
+    {
+     "ad": "SDA",
+     "islev": "veri"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "genel 9 eksenli IMU modülü"
+  },
+  {
+   "id": "esc",
+   "ad": "ESC × 4",
+   "alt": "itici sürücüleri",
+   "x": 1080,
+   "y": 540,
+   "w": 220,
+   "h": 150,
+   "renk": "turuncu",
+   "pinler": [
+    {
+     "ad": "+/−",
+     "islev": "batarya"
+    },
+    {
+     "ad": "SİNYAL",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "genel ESC; 50 Hz, 1000–2000 µs darbe"
+  }
+ ],
+ "kablolar": [
+  {
+   "id": "g_bat",
+   "a": "bat.+",
+   "b": "sig.GİRİŞ",
+   "tur": "guc"
+  },
+  {
+   "id": "g_dag",
+   "a": "sig.ÇIKIŞ",
+   "b": "buck.VIN",
+   "tur": "guc"
+  },
+  {
+   "id": "g_jet",
+   "a": "sig.ÇIKIŞ",
+   "b": "jet.DC 9–20V",
+   "tur": "guc",
+   "yol": [
+    [
+     610,
+     150
+    ],
+    [
+     610,
+     300
+    ],
+    [
+     440,
+     300
+    ],
+    [
+     440,
+     396
+    ]
+   ]
+  },
+  {
+   "id": "g_esc",
+   "a": "sig.ÇIKIŞ",
+   "b": "esc.+/−",
+   "tur": "guc",
+   "yol": [
+    [
+     610,
+     150
+    ],
+    [
+     610,
+     300
+    ],
+    [
+     1320,
+     300
+    ],
+    [
+     1320,
+     606
+    ]
+   ]
+  },
+  {
+   "id": "g_stm",
+   "a": "buck.5V",
+   "b": "stm.5V",
+   "tur": "guc",
+   "yol": [
+    [
+     910,
+     150
+    ],
+    [
+     910,
+     312
+    ],
+    [
+     978,
+     312
+    ],
+    [
+     978,
+     396
+    ]
+   ]
+  },
+  {
+   "id": "t_jet",
+   "a": "jet.pin 6 · GND",
+   "b": "stm.GND",
+   "tur": "toprak",
+   "orta": 490
+  },
+  {
+   "id": "t_imu",
+   "a": "imu.GND",
+   "b": "stm.GND",
+   "tur": "toprak",
+   "orta": 995
+  },
+  {
+   "id": "t_esc",
+   "a": "esc.GND",
+   "b": "stm.GND",
+   "tur": "toprak",
+   "orta": 1068
+  },
+  {
+   "id": "t_bat",
+   "a": "bat.−",
+   "b": "buck.GND",
+   "tur": "toprak",
+   "yol": [
+    [
+     270,
+     150
+    ],
+    [
+     270,
+     240
+    ],
+    [
+     640,
+     240
+    ],
+    [
+     640,
+     174
+    ]
+   ]
+  },
+  {
+   "id": "u_tx",
+   "a": "jet.pin 8 · UART1_TXD",
+   "b": "stm.PA3 · USART2_RX",
+   "tur": "uart",
+   "orta": 475
+  },
+  {
+   "id": "u_rx",
+   "a": "jet.pin 10 · UART1_RXD",
+   "b": "stm.PA2 · USART2_TX",
+   "tur": "uart",
+   "orta": 505
+  },
+  {
+   "id": "i_vcc",
+   "a": "stm.3V",
+   "b": "imu.VCC",
+   "tur": "guc",
+   "orta": 1040
+  },
+  {
+   "id": "i_scl",
+   "a": "stm.PB6 · I2C1_SCL",
+   "b": "imu.SCL",
+   "tur": "i2c",
+   "orta": 1010
+  },
+  {
+   "id": "i_sda",
+   "a": "stm.PB7 · I2C1_SDA",
+   "b": "imu.SDA",
+   "tur": "i2c",
+   "orta": 1025
+  },
+  {
+   "id": "p_esc",
+   "a": "stm.PE9 · TIM1_CH1",
+   "b": "esc.SİNYAL",
+   "tur": "pwm",
+   "orta": 1055
+  }
+ ]
+}

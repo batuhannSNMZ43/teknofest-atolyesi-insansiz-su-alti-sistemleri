@@ -1,0 +1,195 @@
+{
+ "kartlar": [
+  {
+   "id": "stm",
+   "ad": "STM32F407 Discovery",
+   "alt": "altı ayrı darbe",
+   "x": 160,
+   "y": 130,
+   "w": 360,
+   "h": 260,
+   "renk": "mavi",
+   "pinler": [
+    {
+     "ad": "PE9 · TIM1_CH1",
+     "islev": "ön sol"
+    },
+    {
+     "ad": "PE11 · TIM1_CH2",
+     "islev": "ön sağ"
+    },
+    {
+     "ad": "PE13 · TIM1_CH3",
+     "islev": "arka sol"
+    },
+    {
+     "ad": "PE14 · TIM1_CH4",
+     "islev": "arka sağ"
+    },
+    {
+     "ad": "PB0 · TIM3_CH3",
+     "islev": "dikey 1"
+    },
+    {
+     "ad": "PB1 · TIM3_CH4",
+     "islev": "dikey 2"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "STM32F407 veri sayfası, alternatif işlev tablosu (USART3: PD9 AF7, TIM3 CH3-4: PB0-PB1 AF2, TIM1 CH1-4: PE9/PE11/PE13/PE14 AF1)"
+  },
+  {
+   "id": "esc",
+   "ad": "ESC × 6",
+   "alt": "her itici için bir sürücü",
+   "x": 860,
+   "y": 130,
+   "w": 300,
+   "h": 290,
+   "renk": "turuncu",
+   "pinler": [
+    {
+     "ad": "ön sol",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "ön sağ",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "arka sol",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "arka sağ",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "dikey 1",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "dikey 2",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "+/−",
+     "islev": "batarya"
+    }
+   ],
+   "kaynak": "genel ESC; 50 Hz, 1100–1900 µs darbe"
+  },
+  {
+   "id": "bat",
+   "ad": "Batarya",
+   "alt": "4S LiPo · sigorta ve acil durdurmadan",
+   "x": 845,
+   "y": 500,
+   "w": 330,
+   "h": 130,
+   "renk": "kirmizi",
+   "pinler": [
+    {
+     "ad": "+",
+     "islev": "14,8 V"
+    },
+    {
+     "ad": "−",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "kural: en fazla 50 V DC"
+  }
+ ],
+ "kablolar": [
+  {
+   "id": "p1",
+   "a": "stm.PE9 · TIM1_CH1",
+   "b": "esc.ön sol",
+   "tur": "pwm",
+   "orta": 560
+  },
+  {
+   "id": "p2",
+   "a": "stm.PE11 · TIM1_CH2",
+   "b": "esc.ön sağ",
+   "tur": "pwm",
+   "orta": 605
+  },
+  {
+   "id": "p3",
+   "a": "stm.PE13 · TIM1_CH3",
+   "b": "esc.arka sol",
+   "tur": "pwm",
+   "orta": 650
+  },
+  {
+   "id": "p4",
+   "a": "stm.PE14 · TIM1_CH4",
+   "b": "esc.arka sağ",
+   "tur": "pwm",
+   "orta": 695
+  },
+  {
+   "id": "p5",
+   "a": "stm.PB0 · TIM3_CH3",
+   "b": "esc.dikey 1",
+   "tur": "pwm",
+   "orta": 740
+  },
+  {
+   "id": "p6",
+   "a": "stm.PB1 · TIM3_CH4",
+   "b": "esc.dikey 2",
+   "tur": "pwm",
+   "orta": 785
+  },
+  {
+   "id": "e_gnd",
+   "a": "stm.GND",
+   "b": "esc.GND",
+   "tur": "toprak",
+   "orta": 690
+  },
+  {
+   "id": "e_bat",
+   "a": "bat.+",
+   "b": "esc.+/−",
+   "tur": "guc",
+   "yol": [
+    [
+     1215,
+     566
+    ],
+    [
+     1215,
+     371
+    ]
+   ]
+  },
+  {
+   "id": "b_gnd",
+   "a": "bat.−",
+   "b": "stm.GND",
+   "tur": "toprak",
+   "yol": [
+    [
+     690,
+     591
+    ],
+    [
+     690,
+     346
+    ]
+   ]
+  }
+ ],
+ "not": "Ders 6: altı iticinin sinyal bağlantıları (simülasyon)."
+}

@@ -1,0 +1,7 @@
+mach create "stm32"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+sysbus LoadELF @merhaba/merhaba.elf
+showAnalyzer sysbus.usart2
+emulation RunFor "0.1"
+sysbus ReadDoubleWord 0x40020C14
+quit

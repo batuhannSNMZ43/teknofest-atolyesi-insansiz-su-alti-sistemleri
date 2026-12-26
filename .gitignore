@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+*.elf
+*_kart.bin
+!hazir/arac_kart.bin
+kod/yolo/egitim/
+kod/yolo/sonuc/
+kod/yolo/*.pt

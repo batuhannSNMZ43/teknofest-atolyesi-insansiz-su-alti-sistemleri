@@ -1,0 +1,189 @@
+{
+ "kartlar": [
+  {
+   "id": "son",
+   "ad": "Sonar altimetre",
+   "alt": "dibe bakar · seri çıkış",
+   "x": 40,
+   "y": 190,
+   "w": 270,
+   "h": 150,
+   "renk": "yesil",
+   "pinler": [
+    {
+     "ad": "5V",
+     "islev": "besleme"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "TX",
+     "islev": "ölçüm satırı"
+    }
+   ],
+   "kaynak": "genel seri çıkışlı sualtı altimetresi; satır biçimi bu seriye özel"
+  },
+  {
+   "id": "stm",
+   "ad": "STM32F407 Discovery",
+   "alt": "Oto İrtifa + Oto Kerteriz",
+   "x": 500,
+   "y": 150,
+   "w": 360,
+   "h": 210,
+   "renk": "mavi",
+   "pinler": [
+    {
+     "ad": "5V",
+     "islev": "besleme"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "PD9 · USART3_RX",
+     "islev": "sonardan"
+    },
+    {
+     "ad": "PB0 · TIM3_CH3",
+     "islev": "dikey ESC 1"
+    },
+    {
+     "ad": "PB1 · TIM3_CH4",
+     "islev": "dikey ESC 2"
+    }
+   ],
+   "kaynak": "STM32F407 veri sayfası, alternatif işlev tablosu (USART3: PD9 AF7, TIM3 CH3-4: PB0-PB1 AF2, TIM1 CH1-4: PE9/PE11/PE13/PE14 AF1)"
+  },
+  {
+   "id": "esc",
+   "ad": "Dikey ESC × 2",
+   "alt": "itici sürücüleri",
+   "x": 1060,
+   "y": 150,
+   "w": 240,
+   "h": 180,
+   "renk": "turuncu",
+   "pinler": [
+    {
+     "ad": "+/−",
+     "islev": "batarya"
+    },
+    {
+     "ad": "GND",
+     "islev": "toprak"
+    },
+    {
+     "ad": "SİNYAL 1",
+     "islev": "PWM 1–2 ms"
+    },
+    {
+     "ad": "SİNYAL 2",
+     "islev": "PWM 1–2 ms"
+    }
+   ],
+   "kaynak": "genel ESC; 50 Hz, 1100–1900 µs darbe"
+  },
+  {
+   "id": "bat",
+   "ad": "Batarya",
+   "alt": "4S LiPo · sigorta ve acil durdurmadan",
+   "x": 1000,
+   "y": 470,
+   "w": 330,
+   "h": 130,
+   "renk": "kirmizi",
+   "pinler": [
+    {
+     "ad": "+",
+     "islev": "14,8 V"
+    },
+    {
+     "ad": "−",
+     "islev": "toprak"
+    }
+   ],
+   "kaynak": "kural: en fazla 50 V DC"
+  }
+ ],
+ "kablolar": [
+  {
+   "id": "s_vcc",
+   "a": "stm.5V",
+   "b": "son.5V",
+   "tur": "guc",
+   "orta": 440
+  },
+  {
+   "id": "s_gnd",
+   "a": "stm.GND",
+   "b": "son.GND",
+   "tur": "toprak",
+   "orta": 410
+  },
+  {
+   "id": "s_tx",
+   "a": "son.TX",
+   "b": "stm.PD9 · USART3_RX",
+   "tur": "uart",
+   "orta": 370
+  },
+  {
+   "id": "p1",
+   "a": "stm.PB0 · TIM3_CH3",
+   "b": "esc.SİNYAL 1",
+   "tur": "pwm",
+   "orta": 980
+  },
+  {
+   "id": "p2",
+   "a": "stm.PB1 · TIM3_CH4",
+   "b": "esc.SİNYAL 2",
+   "tur": "pwm",
+   "orta": 1020
+  },
+  {
+   "id": "e_gnd",
+   "a": "stm.GND",
+   "b": "esc.GND",
+   "tur": "toprak",
+   "orta": 940
+  },
+  {
+   "id": "e_bat",
+   "a": "bat.+",
+   "b": "esc.+/−",
+   "tur": "guc",
+   "yol": [
+    [
+     1345,
+     536
+    ],
+    [
+     1345,
+     216
+    ]
+   ]
+  },
+  {
+   "id": "b_gnd",
+   "a": "bat.−",
+   "b": "stm.GND",
+   "tur": "toprak",
+   "yol": [
+    [
+     900,
+     561
+    ],
+    [
+     900,
+     241
+    ]
+   ]
+  }
+ ],
+ "not": "Ders 5: Oto İrtifa bağlantıları (simülasyon). Geçen derslerin kabloları çizilmez."
+}
