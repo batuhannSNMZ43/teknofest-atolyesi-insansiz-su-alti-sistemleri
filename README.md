@@ -24,13 +24,13 @@ Python 3.10 ya da daha yenisi ve Google Chrome gerekir (aracın kamera görünt�
 **1. İndir.** Sayfanın üstündeki yeşil **Code** düğmesi, sonra **Download ZIP**. Ya da:
 
 ```
-git clone https://github.com/batuhannSNMZ43/teknofest-atolyesi.git
+git clone https://github.com/batuhannSNMZ43/teknofest-atolyesi-insansiz-su-alti-sistemleri.git
 ```
 
 **2. Klasöre gir, paketleri kur.**
 
 ```
-cd teknofest-atolyesi
+cd teknofest-atolyesi-insansiz-su-alti-sistemleri
 pip install -r requirements.txt
 ```
 
