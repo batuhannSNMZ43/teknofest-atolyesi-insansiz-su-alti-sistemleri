@@ -102,17 +102,7 @@ Testler: `python testler.py --hizli` ya da emülatör ve kamera dahil hepsi içi
 
 ## Nasıl çalışıyor?
 
-```mermaid
-flowchart LR
-    K[Kamera] --> J
-    subgraph J[Jetson · Python]
-        Y[YOLO<br>obje nerede?] --> C[kaptan.py<br>şimdi ne yapmalı?]
-    end
-    J -- "ileri, dönüş, derinlik" --> S[STM32 · C<br>motorlar şimdi ne yapsın?]
-    S --> M[6 motor]
-    A[Pusula · derinlik · sonar<br>GPS · su · pil] --> S
-    S -- "saniyede 16 paket" --> J
-```
+![Kamera Jetson'daki YOLO'ya, ölçümler STM32 üzerinden kaptan.py'ye gider; komut STM32'ye, oradan altı motora iner](gorsel/nasil_calisiyor.png)
 
 İşi iki bilgisayar paylaşır. **Jetson** düşünür: kamerada obje var mı, nereye gidelim? **STM32** hızlı ve şaşmaz işleri yapar: derinliği tutar, motorları sürer, tehlikede durdurur. Jetson yarım saniye susarsa ya da tüpe su girerse STM32 motorları kendisi keser.
 
