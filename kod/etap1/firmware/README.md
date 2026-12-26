@@ -6,6 +6,8 @@ Kart: **STM32F407 Discovery**. Araca yüklenecek program `arac/main.c`. Öbür k
 
 Önce gücü kes, sonra bağla. Bütün parçaların GND ucu ortak olmalı.
 
+<sub>Bu sayfadaki şemalar Claude ile oluşturuldu.</sub>
+
 ![Bütün sinyal bağlantıları](semalar/1_sinyaller.png)
 
 ![Güç bağlantıları](semalar/2_guc.png)

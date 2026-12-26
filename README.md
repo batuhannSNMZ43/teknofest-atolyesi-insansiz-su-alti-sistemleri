@@ -1,5 +1,7 @@
 ![Kendi dalan, arayan, bulan araç](gorsel/kapak.png)
 
+<sub>Görsel Claude ile oluşturuldu.</sub>
+
 # TEKNOFEST Atölyesi: İnsansız Su Altı Sistemleri
 
 Kendi başına dalan, bir nesneyi kamerayla arayıp bulan, yerini kaydeden ve başladığı yere dönen bir su altı aracının bütün yazılımı. YouTube derslerinde adım adım yazdık; burada hepsi bir arada, denenmiş halde duruyor.
@@ -12,6 +14,8 @@ Kendi başına dalan, bir nesneyi kamerayla arayıp bulan, yerini kaydeden ve ba
 [Hemen dene](#hemen-dene) · [Dersler](#dersler) · [Nasıl çalışıyor?](#nasıl-çalışıyor) · [Kablolama](kod/etap1/firmware/README.md) · [Kendi modelini koy](kod/yolo/README.md) · [Gerçek araçta](#gerçek-araçta)
 
 ![Araç dalıyor, objeyi arıyor, buluyor ve dönüyor](gorsel/gorev.webp)
+
+<sub>Görsel Claude ile oluşturuldu.</sub>
 
 *Görevin tamamı, hızlandırılmış. Sağ altta aracın kendi kamerası var; yeşil çerçeveyi yapay zekâ çiziyor.*
 
@@ -104,6 +108,8 @@ Testler: `python testler.py --hizli` ya da emülatör ve kamera dahil hepsi içi
 
 ![Kamera Jetson'daki YOLO'ya, ölçümler STM32 üzerinden kaptan.py'ye gider; komut STM32'ye, oradan altı motora iner](gorsel/nasil_calisiyor.png)
 
+<sub>Görsel Claude ile oluşturuldu.</sub>
+
 İşi iki bilgisayar paylaşır. **Jetson** düşünür: kamerada obje var mı, nereye gidelim? **STM32** hızlı ve şaşmaz işleri yapar: derinliği tutar, motorları sürer, tehlikede durdurur. Jetson yarım saniye susarsa ya da tüpe su girerse STM32 motorları kendisi keser.
 
 Görev yedi aşamadır; her biri `kod/etap1/ders14/kaptan.py` içinde kısa bir fonksiyondur:
@@ -122,17 +128,23 @@ Görev yedi aşamadır; her biri `kod/etap1/ders14/kaptan.py` içinde kısa bir 
 
 <img src="gorsel/tespit.jpg" width="480" alt="Modelin bulduğu obje">
 
+<sub>Görsel Claude ile oluşturuldu.</sub>
+
 Model 800 resimle eğitildi ve kareye bakıp nesnenin çevresine çerçeve çiziyor. Kendi nesneni aratmak için dosyanı `kod/yolo/modeller/` klasörüne koyup bir satırı değiştirmen yeter: [nasıl yapılır?](kod/yolo/README.md)
 
 ### Komuta ekranı
 
 <img src="gorsel/komuta_ekrani.png" width="560" alt="Harita, kamera, göstergeler ve bildirimler">
 
+<sub>Görsel Claude ile oluşturuldu.</sub>
+
 Kıyıdaki ekran: aracın haritadaki izi, canlı kamera, göstergeler ve bulunan objenin yeri. Ders 11, 12 ve 13'te adım adım kuruluyor.
 
 ## Gerçek araçta
 
 [![Kablolama şeması](kod/etap1/firmware/semalar/1_sinyaller.png)](kod/etap1/firmware/README.md)
+
+<sub>Görsel Claude ile oluşturuldu.</sub>
 
 Bütün şemalar, bacak tablosu ve programı karta atma: [kablolama sayfası](kod/etap1/firmware/README.md)
 
@@ -168,5 +180,7 @@ Aracı su yüzeyinde aç: program açılıştaki basıncı "sıfır derinlik" sa
 Çözemezsen bu sayfadaki **Issues** bölümüne yaz: ne çalıştırdın, ekranda ne çıktı?
 
 ## Lisans
+
+Bu sayfadaki ve kablolama sayfasındaki görseller Claude ile oluşturuldu.
 
 Kod MIT lisanslıdır: kullanabilir, değiştirebilir, takımında paylaşabilirsin. İki istisna: `kod/yolo/modeller/obje.onnx` Ultralytics YOLOv8 ile eğitildi ve AGPL-3.0 lisanslıdır; `kod/sim/kamera/three.min.js` three.js'tir (MIT).
